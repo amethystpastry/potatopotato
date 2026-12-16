@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Trash2, X } from "lucide-react";
 import QuantityStepper from "./QuantityStepper";
 import CheckoutButton from "./CheckoutButton";
+import FreeDeliveryNote from "./FreeDeliveryNote";
 import { cartTotals, lineDetails, useCart } from "@/lib/store";
 import { money } from "@/lib/format";
 import { backdropStyles } from "@/lib/products";
@@ -90,6 +91,7 @@ export default function CartDrawer() {
                   <span className="text-muted">{t("Subtotal", "小计")}</span>
                   <span className="font-medium">{money(subtotal)}</span>
                 </div>
+                <FreeDeliveryNote subtotal={subtotal} />
                 <p className="text-xs text-muted">{t("Delivery or self-collection is chosen at checkout.", "结账时可选择送货或自取。")}</p>
                 <CheckoutButton />
                 <Link href="/cart" onClick={() => setOpen(false)} className="block text-center text-xs tracking-[0.2em] uppercase text-amethyst hover:underline">{t("View bag", "查看购物袋")}</Link>

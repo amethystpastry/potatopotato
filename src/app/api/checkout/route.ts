@@ -77,6 +77,7 @@ export async function POST(req: Request) {
   }
 
   const base = origin(req);
+  const freeDelivery = subtotal >= site.freeDeliveryFrom;
   try {
     const session = await stripe.checkout.sessions.create({
       mode: "payment",
@@ -96,8 +97,8 @@ export async function POST(req: Request) {
         {
           shipping_rate_data: {
             type: "fixed_amount",
-            fixed_amount: { amount: site.deliveryFee, currency: site.currency },
-            display_name: "Island-wide delivery",
+            fixed_amount: { amount: freeDelivery ? 0 : site.deliveryFee, currency: site.currency },
+            display_name: freeDelivery ? "Free island-wide delivery (orders S$150+)" : "Island-wide delivery (free for orders S$150+)",
           },
         },
       ],

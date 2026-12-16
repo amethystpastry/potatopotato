@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 const faqs = [
   { q: "How far ahead should I order a cake?", a: "Three days for standard designs, and a week for sculpted or heavily themed cakes so we can source toppers and colours.",
     zq: "蛋糕需要提前多久预订？", za: "一般款式提前三天；雕塑或复杂主题蛋糕请提前一周，方便我们准备摆件与配色。" },
-  { q: "Do you deliver?", a: "Yes, island-wide delivery is available at checkout, or collect for free at Greenridge or Woodlands.",
-    zq: "有送货服务吗？", za: "有的，结账时可选择全岛送货，也可在 Greenridge 或 Woodlands 免费自取。" },
+  { q: "Do you deliver?", a: "Yes, island-wide delivery is S$15, and free for orders of S$150 and above. You can also collect for free at Greenridge or Woodlands.",
+    zq: "有送货服务吗？", za: "有的，全岛送货 S$15，订单满 S$150 免运费。也可在 Greenridge 或 Woodlands 免费自取。" },
   { q: "Can I order in bulk for a company or event?", a: "Absolutely. Send us the quantity and date below and we will quote within a working day.",
     zq: "公司或活动可以大量订购吗？", za: "当然可以。请在下方告诉我们数量和日期，我们会在一个工作日内报价。" },
   { q: "Are your pastries Halal?", a: "Our festive pastries are Halal certified. Ask us about specific cakes and we will advise.",

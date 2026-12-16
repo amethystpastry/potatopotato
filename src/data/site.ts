@@ -27,5 +27,6 @@ export const site = {
     },
   ],
   deliveryFee: 1500, // cents, island-wide delivery
+  freeDeliveryFrom: 15000, // cents: orders of S$150 and above get free delivery
   currency: "sgd",
 };

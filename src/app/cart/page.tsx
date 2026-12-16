@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import QuantityStepper from "@/components/shop/QuantityStepper";
 import CheckoutButton from "@/components/shop/CheckoutButton";
+import FreeDeliveryNote from "@/components/shop/FreeDeliveryNote";
 import { cartTotals, lineDetails, useCart } from "@/lib/store";
 import { money } from "@/lib/format";
 import { backdropStyles } from "@/lib/products";
@@ -72,8 +73,9 @@ export default function CartPage() {
               <div className="flex justify-between"><dt className="text-muted">{t("Items", "件数")}</dt><dd>{count}</dd></div>
               <div className="flex justify-between"><dt className="text-muted">{t("Subtotal", "小计")}</dt><dd className="font-medium">{money(subtotal)}</dd></div>
               <div className="flex justify-between"><dt className="text-muted">{t("Self-collection", "门市自取")}</dt><dd>{t("Free", "免费")}</dd></div>
-              <div className="flex justify-between"><dt className="text-muted">{t("Island-wide delivery", "全岛送货")}</dt><dd>{money(site.deliveryFee)}</dd></div>
+              <div className="flex justify-between"><dt className="text-muted">{t("Island-wide delivery", "全岛送货")}</dt><dd>{subtotal >= site.freeDeliveryFrom ? t("Free", "免费") : money(site.deliveryFee)}</dd></div>
             </dl>
+            <FreeDeliveryNote subtotal={subtotal} className="mt-4" />
             <p className="mt-4 text-xs text-muted leading-relaxed">{t("Choose collection or delivery, and enter your preferred date, on the next step. Cakes need at least 3 days’ notice.", "下一步可选择自取或送货，并填写希望的日期。蛋糕需至少提前 3 天预订。")}</p>
             <CheckoutButton className="mt-7" />
           </aside>

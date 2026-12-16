@@ -91,7 +91,7 @@ export default function Header() {
   return (
     <>
       <div className="bg-amethyst text-white text-center text-[0.7rem] tracking-[0.2em] uppercase py-2 px-4">
-        {t("Free self-collection at Greenridge & Woodlands · Island-wide delivery", "Greenridge 与 Woodlands 免费自取 · 全岛送货")}
+        {t("Free self-collection at Greenridge & Woodlands · Free delivery on orders S$150+", "Greenridge 与 Woodlands 免费自取 · 满 S$150 免费送货")}
       </div>
       <header
         className={`sticky top-0 z-40 transition-all duration-500 ${

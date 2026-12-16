@@ -74,12 +74,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   en={<>
                     <p><strong className="text-ink font-medium">Lead time.</strong> Please order at least 3 days ahead. Sculpted and tiered designs may need 5 – 7 days; we’ll confirm by WhatsApp.</p>
                     <p><strong className="text-ink font-medium">Flavours.</strong> Vanilla, chocolate, pandan, red velvet or Oreo sponge with fresh cream or buttercream. Tell us at checkout.</p>
-                    <p><strong className="text-ink font-medium">Collection & delivery.</strong> Free self-collection at Greenridge or Woodlands, or island-wide delivery.</p>
+                    <p><strong className="text-ink font-medium">Collection & delivery.</strong> Free self-collection at Greenridge or Woodlands, or island-wide delivery (S$15, free for orders S$150+).</p>
                   </>}
                   zh={<>
                     <p><strong className="text-ink font-medium">预订时间。</strong>请至少提前 3 天下单。雕塑及多层蛋糕可能需要 5 – 7 天，我们会通过 WhatsApp 与您确认。</p>
                     <p><strong className="text-ink font-medium">口味。</strong>香草、巧克力、班兰、红丝绒或 Oreo 蛋糕胚，搭配鲜奶油或奶油霜。结账时告诉我们即可。</p>
-                    <p><strong className="text-ink font-medium">自取与送货。</strong>可在 Greenridge 或 Woodlands 免费自取，或选择全岛送货。</p>
+                    <p><strong className="text-ink font-medium">自取与送货。</strong>可在 Greenridge 或 Woodlands 免费自取，或选择全岛送货（S$15，满 S$150 免运费）。</p>
                   </>}
                 />
               </>
@@ -89,12 +89,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   en={<>
                     <p><strong className="text-ink font-medium">Freshness.</strong> Baked in small batches. Best enjoyed within one month of purchase; keep in a cool, dry place.</p>
                     <p><strong className="text-ink font-medium">Halal certified.</strong> Suitable for sharing with everyone at the table.</p>
-                    <p><strong className="text-ink font-medium">Collection & delivery.</strong> Free self-collection at our outlets, or island-wide delivery.</p>
+                    <p><strong className="text-ink font-medium">Collection & delivery.</strong> Free self-collection at our outlets, or island-wide delivery (S$15, free for orders S$150+).</p>
                   </>}
                   zh={<>
                     <p><strong className="text-ink font-medium">新鲜度。</strong>小批量烘焙，建议购买后一个月内享用，请存放于阴凉干燥处。</p>
                     <p><strong className="text-ink font-medium">清真认证。</strong>适合与餐桌上的每一位分享。</p>
-                    <p><strong className="text-ink font-medium">自取与送货。</strong>可在门市免费自取，或选择全岛送货。</p>
+                    <p><strong className="text-ink font-medium">自取与送货。</strong>可在门市免费自取，或选择全岛送货（S$15，满 S$150 免运费）。</p>
                   </>}
                 />
               </>
