@@ -11,15 +11,17 @@ import { money } from "@/lib/format";
 import { backdropStyles } from "@/lib/products";
 import { site } from "@/data/site";
 import { useHydrated } from "@/lib/useHydrated";
+import { useCatalogue } from "@/lib/useCatalogue";
 import { useLang, useT } from "@/lib/i18n";
 import { productName, term } from "@/lib/productText";
 
 export default function CartPage() {
   const { items, setQty, remove } = useCart();
   const hydrated = useHydrated();
+  const { bySlug } = useCatalogue();
   const lang = useLang();
   const t = useT();
-  const { subtotal, count } = cartTotals(items);
+  const { subtotal, count } = cartTotals(items, bySlug);
 
   return (
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 md:py-20">
@@ -41,7 +43,7 @@ export default function CartPage() {
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.6fr_1fr] items-start">
           <ul className="divide-y divide-line">
             {items.map((item) => {
-              const { product, variant, total } = lineDetails(item);
+              const { product, variant, total } = lineDetails(item, bySlug);
               if (!product || !variant) return null;
               return (
                 <li key={item.key} className="py-6 flex gap-5">
@@ -76,7 +78,7 @@ export default function CartPage() {
               <div className="flex justify-between"><dt className="text-muted">{t("Island-wide delivery", "全岛送货")}</dt><dd>{subtotal >= site.freeDeliveryFrom ? t("Free", "免费") : money(site.deliveryFee)}</dd></div>
             </dl>
             <FreeDeliveryNote subtotal={subtotal} className="mt-4" />
-            <p className="mt-4 text-xs text-muted leading-relaxed">{t("Choose collection or delivery, and enter your preferred date, on the next step. Cakes need at least 3 days’ notice.", "下一步可选择自取或送货，并填写希望的日期。蛋糕需至少提前 3 天预订。")}</p>
+            <p className="mt-4 text-xs text-muted leading-relaxed">{t("Pick your date below. You choose self-collection (Greenridge or Woodlands) or delivery on the next step.", "请在下方选择日期。下一步可选择门市自取（Greenridge 或 Woodlands）或送货。")}</p>
             <CheckoutButton className="mt-7" />
           </aside>
         </div>

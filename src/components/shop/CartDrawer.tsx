@@ -12,12 +12,14 @@ import { cartTotals, lineDetails, useCart } from "@/lib/store";
 import { money } from "@/lib/format";
 import { backdropStyles } from "@/lib/products";
 import { useHydrated } from "@/lib/useHydrated";
+import { useCatalogue } from "@/lib/useCatalogue";
 import { useLang, useT } from "@/lib/i18n";
 import { productName, term } from "@/lib/productText";
 
 export default function CartDrawer() {
   const { items, open, setOpen, setQty, remove } = useCart();
   const hydrated = useHydrated();
+  const { bySlug } = useCatalogue();
   const lang = useLang();
   const t = useT();
   useEffect(() => {
@@ -27,7 +29,7 @@ export default function CartDrawer() {
     };
   }, [open]);
 
-  const { subtotal, count } = cartTotals(items);
+  const { subtotal, count } = cartTotals(items, bySlug);
 
   return (
     <AnimatePresence>
@@ -62,7 +64,7 @@ export default function CartDrawer() {
                 </div>
               )}
               {items.map((item) => {
-                const { product, variant, total } = lineDetails(item);
+                const { product, variant, total } = lineDetails(item, bySlug);
                 if (!product || !variant) return null;
                 return (
                   <div key={item.key} className="flex gap-4">

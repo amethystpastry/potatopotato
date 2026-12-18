@@ -44,3 +44,7 @@ next-env.d.ts
 
 # local editor / assistant tooling
 .claude/
+
+# back office preview data on this computer (sample orders, uploaded test photos)
+/.data/
+/public/store-uploads/

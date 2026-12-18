@@ -8,12 +8,14 @@ import { money } from "@/lib/format";
 import { useCart } from "@/lib/store";
 import { useLang } from "@/lib/i18n";
 import { collectionLabel, productName, term } from "@/lib/productText";
+import { soldOut } from "@/lib/catalogue";
 
 export default function ProductCard({ product, priority = false }: { product: Product; priority?: boolean }) {
   const add = useCart((s) => s.add);
   const lang = useLang();
   const name = productName(product, lang);
   const single = product.variants.length === 1;
+  const gone = soldOut(product);
   return (
     <article className="group">
       <Link href={`/product/${product.slug}`} className="block relative rounded-xl overflow-hidden" style={{ background: backdropStyles[product.backdrop].tile }}>
@@ -24,15 +26,19 @@ export default function ProductCard({ product, priority = false }: { product: Pr
             fill
             priority={priority}
             sizes="(max-width:640px) 50vw, (max-width:1024px) 33vw, 25vw"
-            className={`${product.alpha ? "object-contain p-6 md:p-8 drop-shadow-[0_24px_30px_rgba(0,0,0,0.25)]" : "object-cover"} transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]`}
+            className={`${product.alpha ? "object-contain p-6 md:p-8 drop-shadow-[0_24px_30px_rgba(0,0,0,0.25)]" : "object-cover"} ${gone ? "opacity-60 " : ""}transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.06]`}
           />
         </div>
-        {product.badge && (
+        {gone ? (
+          <span className="absolute top-4 left-4 rounded-sm bg-ink/85 px-3 py-1 text-[0.62rem] tracking-[0.2em] uppercase text-white">
+            {lang === "zh" ? "已售完" : "Sold out"}
+          </span>
+        ) : product.badge && (
           <span className="absolute top-4 left-4 rounded-sm bg-white/90 backdrop-blur px-3 py-1 text-[0.62rem] tracking-[0.2em] uppercase text-amethyst-deep">
             {term(product.badge, lang)}
           </span>
         )}
-        {single && (
+        {single && !gone && (
           <button
             onClick={(e) => {
               e.preventDefault();

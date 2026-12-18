@@ -29,7 +29,6 @@ export default function Footer() {
               <li><Link className="hover:text-white" href="/cakes"><T en="Celebration Cakes" zh="庆典蛋糕" /></Link></li>
               <li><Link className="hover:text-white" href="/pastries"><T en="Festive Pastries" zh="节庆糕点" /></Link></li>
               <li><Link className="hover:text-white" href="/pastries#cny"><T en="Chinese New Year Goodies" zh="新春年饼" /></Link></li>
-              <li><Link className="hover:text-white" href="/pastries#mooncake"><T en="Mid-Autumn Mooncakes" zh="中秋月饼" /></Link></li>
               <li><Link className="hover:text-white" href="/about"><T en="Our Story" zh="品牌故事" /></Link></li>
               <li><Link className="hover:text-white" href="/contact"><T en="Contact Us" zh="联系我们" /></Link></li>
             </ul>

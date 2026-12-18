@@ -48,6 +48,39 @@ In the Stripe dashboard, keep Radar on, enable 3D Secure where available, and co
 
 **Cake prices are placeholders.** The CNY goodies and mooncake prices come from the 2026 price lists; no cake price list was supplied, so edit `CAKE_PRICING` in `src/lib/products.ts` before launch.
 
+## Back office (`/store`)
+
+The owner's side of the shop: paid orders arrive here and move through
+**New → Preparing → Out for delivery / Ready to collect → Delivered / Collected** (or Cancelled).
+It also has a products editor (names, photos, prices, sizes, stock, hide/show, add new products),
+a customers list, add-an-order-by-hand, a printable order form and CSV export, and a **Finance** page:
+money paid in for any period against what has actually been delivered, what is paid but still to deliver,
+and cancelled orders (refunds themselves are made in Stripe).
+
+On your own computer with no Supabase keys, `/store` opens a **preview** with made-up sample orders
+kept in `.data/` (not committed). Delete that folder to start the preview again.
+
+To switch it on for the live site:
+
+1. Create a Supabase project. In **SQL Editor**, run [`supabase/schema.sql`](supabase/schema.sql) once.
+2. **Authentication → Users → Add user**: the owner's email and a password, with "Auto Confirm User" ticked.
+   Then run the `insert into public.admins …` line from the top of the schema file with that email.
+   Only logins listed in `admins` can open the back office.
+3. In Vercel → Settings → Environment Variables add `SUPABASE_URL`, `SUPABASE_SECRET_KEY` and
+   `SUPABASE_PUBLISHABLE_KEY` (see `.env.example`), then redeploy. The secret key stays on the server;
+   the tables have row-level security on with no public access.
+4. Recommended: in Stripe → Developers → Webhooks add `https://<your-domain>/api/webhook` for
+   `checkout.session.completed` and `checkout.session.async_payment_succeeded`, and put its signing
+   secret in `STRIPE_WEBHOOK_SECRET`. Without it an order is still saved when the customer lands on the
+   thank-you page; the webhook covers customers who close the tab first.
+5. Optional emails (order received, preparing, out for delivery, delivered): add `RESEND_API_KEY` and
+   `MAIL_FROM` once the sending domain is verified in Resend.
+
+How products work: the built-in catalogue stays in `src/lib/products.ts`. Anything the owner changes in
+the back office is stored in the `products` table and laid over it, so "Put back the original" always works.
+Stock is optional per product: leave it uncounted for made-to-order cakes; when counted, each paid order
+takes its quantity off and the shop shows "Sold out" at 0.
+
 ## Deploy
 
 ```bash

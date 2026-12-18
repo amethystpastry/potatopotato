@@ -32,7 +32,7 @@ export const collectionZh: Record<Collection, { label: string; blurb: string }> 
   },
   cny: {
     label: "新春年饼",
-    blurb: "入口即化的黄梨球、香脆薄片与手工饼干，装于典藏礼罐。",
+    blurb: "黄梨挞、蛋卷、薄脆、饼干、零食与酥角，喜迎羊年。",
   },
   mooncake: {
     label: "中秋月饼",
@@ -443,11 +443,11 @@ export const productZh: Record<string, { name: string; description: string }> = 
 
   // ───────────── 新春年饼 ─────────────
   "pineapple-ball": {
-    name: "特选黄梨球",
+    name: "招牌黄梨球",
     description: "人气之选。酥松入口即化的饼皮，包裹慢火熬制的黄梨酱，烤至金黄。",
   },
   "pineapple-cheese": {
-    name: "招牌芝士黄梨",
+    name: "首创芝士黄梨球",
     description: "招牌新意：咸香芝士酥皮包裹自家黄梨酱，甜中带咸，一吃上瘾。",
   },
   "ginger-pineapple-tart": {
@@ -485,6 +485,94 @@ export const productZh: Record<string, { name: string; description: string }> = 
   "kueh-bangkit-sago": {
     name: "粿蔓吉沙谷",
     description: "细致的椰香沙谷饼，入口即化。",
+  },
+  "pineapple-blossom-tart": {
+    name: "金蕊黄梨挞",
+    description: "花蕊造型设计，酥香外皮包裹浓郁黄梨果馅。",
+  },
+  "chicken-floss-love-letters": {
+    name: "鸡丝蛋扁",
+    description: "香脆蛋卷折成扁状，夹入咸香鸡肉丝。",
+  },
+  "salted-egg-fish-skin-butter-slice": {
+    name: "咸蛋鱼皮薄脆",
+    description: "牛油薄脆铺上咸蛋鱼皮，2027 年新品。",
+  },
+  "mala-fish-skin-butter-slice": {
+    name: "麻辣鱼皮薄脆",
+    description: "牛油薄脆铺上麻辣鱼皮，香麻带劲，2027 年新品。",
+  },
+  "butter-floral-cookies": {
+    name: "牛油小花曲奇",
+    description: "小花造型的牛油曲奇，口感轻盈酥松。",
+  },
+  "peanut-cookies": {
+    name: "花生酥",
+    description: "酥松香浓的花生酥，团圆饭桌上的经典。",
+  },
+  "cranberry-cookies": {
+    name: "蔓越莓酥",
+    description: "牛油香酥饼干，点缀微酸的蔓越莓。",
+  },
+  "arrowhead-chips": {
+    name: "慈菇脆片",
+    description: "薄脆的慈菇片，新年必备零食。",
+  },
+  "mini-crispy-bahulu": {
+    name: "迷你香脆蛋糕",
+    description: "一口一个的迷你鸡蛋糕，烤得香脆。",
+  },
+  "original-lotus-root-chips": {
+    name: "原味莲藕",
+    description: "香脆莲藕片，清淡调味。",
+  },
+  "mala-lotus-root-chips": {
+    name: "麻辣莲藕",
+    description: "香脆莲藕片，麻辣带劲。",
+  },
+  "salted-egg-lotus-root-chips": {
+    name: "咸蛋莲藕",
+    description: "香脆莲藕片，裹上咸蛋香。",
+  },
+  "crispy-seaweed-crackers": {
+    name: "海苔脆片",
+    description: "香脆饼片夹上海苔。",
+  },
+  "spicy-crispy-crabsticks": {
+    name: "辣脆蟹柳",
+    description: "香脆蟹柳条，带点辣味。",
+  },
+  "salted-egg-fish-skin-crisps": {
+    name: "咸蛋鱼皮",
+    description: "香脆鱼皮拌上咸蛋。",
+  },
+  "premium-prawn-sticks": {
+    name: "金萃虾条",
+    description: "轻盈香脆的虾条。",
+  },
+  "gula-chilli-emping-belinjo": {
+    name: "椰糖辣脆片",
+    description: "椰糖与辣椒裹上的脆片，甜中带辣。",
+  },
+  "spicy-prawn-roll": {
+    name: "辣虾米卷",
+    description: "香脆小春卷，包着香辣虾米。",
+  },
+  "peanut-puff-kokzai": {
+    name: "传统花生角仔",
+    description: "香脆角仔，包着香甜花生馅。",
+  },
+  "nyonya-chicken-floss-samosa": {
+    name: "娘惹鸡丝角",
+    description: "香脆迷你酥角，包着娘惹风味鸡肉丝。",
+  },
+  "seaweed-samosa": {
+    name: "海苔酥角",
+    description: "香脆迷你酥角配海苔，2027 年新品。",
+  },
+  "truffle-samosa": {
+    name: "黑松露酥角",
+    description: "香脆迷你酥角，带黑松露香。",
   },
 
   // ───────────── 中秋月饼 ─────────────
@@ -559,6 +647,8 @@ export const termZh: Record<string, string> = {
   // Badges
   Signature: "招牌",
   "Best seller": "人气之选",
+  "New": "新品",
+  "Premium": "特选",
   "Gift box": "礼盒",
 
   // Seasonal

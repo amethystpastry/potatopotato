@@ -17,13 +17,13 @@ export const pastrySlides: HeroSlide[] = [
   {
     src: "/images/hero/six-golden-pineapple-pastries-1.png",
     alt: "Six golden pineapple balls",
-    eyebrow: "Best seller",
+    eyebrow: "CNY 2027 · Best seller",
     title: "Pineapple",
     accent: "Balls",
     blurb: "Buttery, melt-in-the-mouth pastry wrapped around slow-cooked pineapple jam, rolled by hand and baked golden.",
     href: "/product/pineapple-ball",
     cta: "Shop pineapple balls",
-    zh: { eyebrow: "最畅销", title: "黄梨球", accent: "", blurb: "牛油酥皮包裹慢火熬制的黄梨馅，亲手搓圆，烤至金黄，入口即化。", cta: "选购黄梨球" },
+    zh: { eyebrow: "2027 新春 · 最畅销", title: "黄梨球", accent: "", blurb: "牛油酥皮包裹慢火熬制的黄梨馅，亲手搓圆，烤至金黄，入口即化。", cta: "选购黄梨球" },
   },
   {
     src: "/images/hero/four-assorted-golden-savory-crisps-3.png",

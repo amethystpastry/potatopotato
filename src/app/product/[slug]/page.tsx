@@ -7,26 +7,29 @@ import AddToCart from "@/components/shop/AddToCart";
 import ProductCard from "@/components/shop/ProductCard";
 import Reveal from "@/components/ui/Reveal";
 import { queue } from "@/lib/queue";
-import { backdropStyles, byCollection, bySlug, collections, products } from "@/lib/products";
+import { backdropStyles, collections, products } from "@/lib/products";
+import { getCatalogue } from "@/lib/catalogueServer";
 import { T } from "@/lib/i18n";
 import { categoryLabel, collectionLabel, zhDescription, zhName, zhTerm } from "@/lib/productText";
 
+// The built-in products are built ahead; one added in the back office is rendered the first time it is opened.
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = bySlug(slug);
+  const p = (await getCatalogue()).find((x) => x.slug === slug);
   return p ? { title: p.name, description: p.description, openGraph: { images: [p.image] } } : {};
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const product = bySlug(slug);
+  const catalogue = await getCatalogue();
+  const product = catalogue.find((p) => p.slug === slug);
   if (!product) notFound();
   const c = collections[product.collection];
-  const related = byCollection(product.collection).filter((p) => p.slug !== product.slug).slice(0, 4);
+  const related = catalogue.filter((p) => p.collection === product.collection && p.slug !== product.slug).slice(0, 4);
   const bd = backdropStyles[product.backdrop];
   const dark = product.backdrop === "crimson";
 

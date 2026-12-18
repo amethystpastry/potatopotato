@@ -8,7 +8,33 @@ import { collections, backdropStyles, type Collection } from "@/lib/products";
 import { T } from "@/lib/i18n";
 import { categoryLabel, collectionLabel } from "@/lib/productText";
 
-const subs: Collection[] = ["elegant", "kids", "animal", "sport", "custom", "occasion", "cny", "mooncake"];
+type Tile = { key: string; href: string; label: string; zh: string; category: "cakes" | "pastries"; cover: string; tile: string };
+
+const fromCollection = (key: Collection): Tile => {
+  const c = collections[key];
+  return {
+    key,
+    href: c.category === "cakes" ? `/cakes#${key}` : `/pastries#${key}`,
+    label: c.label,
+    zh: collectionLabel(key, "zh"),
+    category: c.category,
+    cover: c.cover,
+    tile: backdropStyles[c.backdrop].tile,
+  };
+};
+
+const tiles: Tile[] = [
+  ...(["elegant", "kids", "animal", "sport", "custom", "occasion", "cny"] as Collection[]).map(fromCollection),
+  {
+    key: "cny-love-letters-cookies",
+    href: "/pastries#cny-love-letters",
+    label: "CNY Love Letters & Cookies",
+    zh: "新春蛋卷与饼干",
+    category: "pastries",
+    cover: "/images/cny/mini-love-letters.jpg",
+    tile: backdropStyles.crimson.tile,
+  },
+];
 
 export default function Collections() {
   return (
@@ -49,18 +75,16 @@ export default function Collections() {
         </div>
 
         <div className="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
-          {subs.map((key, i) => {
-            const c = collections[key];
-            const href = c.category === "cakes" ? `/cakes#${key}` : `/pastries#${key}`;
+          {tiles.map((c, i) => {
             return (
-              <Reveal key={key} from="left" delay={queue(i)}>
-                <Link href={href} className="group block rounded-xl overflow-hidden border border-line bg-white hover:shadow-[0_24px_50px_-30px_rgba(61,28,102,0.45)] transition-shadow duration-500">
-                  <div className="relative aspect-square" style={{ background: backdropStyles[c.backdrop].tile }}>
+              <Reveal key={c.key} from="left" delay={queue(i)}>
+                <Link href={c.href} className="group block rounded-xl overflow-hidden border border-line bg-white hover:shadow-[0_24px_50px_-30px_rgba(61,28,102,0.45)] transition-shadow duration-500">
+                  <div className="relative aspect-square" style={{ background: c.tile }}>
                     <Image src={c.cover} alt={c.label} fill sizes="(max-width:768px) 50vw, 25vw" className={`${c.cover.endsWith(".jpg") ? "object-cover" : "object-contain p-6"} transition-transform duration-[1.2s] ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-105`} />
                   </div>
                   <div className="p-5">
                     <p className="text-[0.62rem] tracking-[0.25em] uppercase text-amethyst/80 mb-1"><T en={categoryLabel(c.category, "en")} zh={categoryLabel(c.category, "zh")} /></p>
-                    <h4 className="font-display text-lg md:text-xl leading-tight"><T en={c.label} zh={collectionLabel(key, "zh")} /></h4>
+                    <h4 className="font-display text-lg md:text-xl leading-tight"><T en={c.label} zh={c.zh} /></h4>
                   </div>
                 </Link>
               </Reveal>

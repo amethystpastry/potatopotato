@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, ShoppingBag, X } from "lucide-react";
 import Logo from "./Logo";
-import { useCart, cartTotals } from "@/lib/store";
+import { useCart } from "@/lib/store";
 import { useHydrated } from "@/lib/useHydrated";
 import { setLang, useLang, useT, type Lang } from "@/lib/i18n";
 
@@ -58,7 +58,7 @@ export default function Header() {
   const items = useCart((s) => s.items);
   const setCartOpen = useCart((s) => s.setOpen);
   const hydrated = useHydrated();
-  const count = hydrated ? cartTotals(items).count : 0;
+  const count = hydrated ? items.reduce((n, i) => n + i.qty, 0) : 0;
   const t = useT();
 
   useEffect(() => {

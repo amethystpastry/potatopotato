@@ -1,15 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { CheckCircle2 } from "lucide-react";
 import ClearCart from "./ClearCart";
 import { getStripe } from "@/lib/stripe";
 import { money } from "@/lib/format";
 import { T } from "@/lib/i18n";
+import { settle } from "@/lib/backoffice/orders";
+import { orderRef } from "@/lib/backoffice/dates";
 
 export const metadata: Metadata = { title: "Order confirmed" };
 
 export default async function SuccessPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
   const { session_id } = await searchParams;
+  // If the payment is done and Stripe's webhook has not arrived yet, this saves the order (and sends
+  // the emails) itself. A failure here never spoils the thank-you page.
+  let ref: string | null = null;
+  try {
+    const host = (await headers()).get("host");
+    const order = await settle(session_id, (process.env.NEXT_PUBLIC_SITE_URL ?? `https://${host}`).replace(/\/$/, ""));
+    if (order) ref = orderRef(order);
+  } catch (e) {
+    console.error("[success] could not save order", e instanceof Error ? e.message : e);
+  }
   let summary: { email?: string | null; total?: number | null; name?: string | null } | null = null;
   const stripe = getStripe();
   if (session_id && stripe) {
@@ -34,6 +47,11 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
         design, flavour and your collection or delivery date.
         </>} />
       </p>
+      {ref && (
+        <p className="mt-6 text-sm tracking-[0.2em] uppercase text-amethyst-deep">
+          <T en={`Order number ${ref}`} zh={`订单编号 ${ref}`} />
+        </p>
+      )}
       <div className="mt-10 flex justify-center gap-3">
         <Link href="/" className="btn btn-primary"><T en="Back to home" zh="返回首页" /></Link>
         <Link href="/cakes" className="btn btn-outline"><T en="Keep browsing" zh="继续逛逛" /></Link>

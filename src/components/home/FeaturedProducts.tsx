@@ -3,11 +3,11 @@ import { ArrowRight } from "lucide-react";
 import ProductCard from "../shop/ProductCard";
 import Reveal from "../ui/Reveal";
 import { queue } from "@/lib/queue";
-import { featured } from "@/lib/products";
+import { getCatalogue } from "@/lib/catalogueServer";
 import { T } from "@/lib/i18n";
 
-export default function FeaturedProducts() {
-  const items = featured().slice(0, 8);
+export default async function FeaturedProducts() {
+  const items = (await getCatalogue()).filter((p) => p.featured).slice(0, 8);
   return (
     <section className="bg-cream py-24 md:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

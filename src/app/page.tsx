@@ -1,4 +1,5 @@
 import HeroShowcase from "@/components/home/HeroShowcase";
+import CnyShop from "@/components/home/CnyShop";
 import Collections from "@/components/home/Collections";
 import AboutTeaser from "@/components/home/AboutTeaser";
 import InstagramSlider from "@/components/home/InstagramSlider";
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <HeroShowcase />
+      <CnyShop />
       <Collections />
       <FeaturedProducts />
       <AboutTeaser />

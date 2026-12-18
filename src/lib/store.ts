@@ -2,7 +2,10 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { bySlug } from "./products";
+import type { Product } from "./products";
+
+/** How to find a product: `useCatalogue().bySlug`, so prices follow the owner's changes. */
+type Lookup = (slug: string) => Product | undefined;
 
 export interface CartItem {
   key: string;
@@ -50,14 +53,14 @@ export const useCart = create<CartState>()(
   ),
 );
 
-export function lineDetails(item: CartItem) {
+export function lineDetails(item: CartItem, bySlug: Lookup) {
   const product = bySlug(item.slug);
   const variant = product?.variants.find((v) => v.id === item.variantId);
   return { product, variant, total: (variant?.price ?? 0) * item.qty };
 }
 
-export function cartTotals(items: CartItem[]) {
-  const subtotal = items.reduce((sum, i) => sum + lineDetails(i).total, 0);
+export function cartTotals(items: CartItem[], bySlug: Lookup) {
+  const subtotal = items.reduce((sum, i) => sum + lineDetails(i, bySlug).total, 0);
   const count = items.reduce((n, i) => n + i.qty, 0);
   return { subtotal, count };
 }

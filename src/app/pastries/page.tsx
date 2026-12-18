@@ -7,10 +7,10 @@ import type { Collection } from "@/lib/products";
 
 export const metadata: Metadata = {
   title: "Festive Pastries",
-  description: "Chinese New Year pineapple balls, cookies and crisps, plus sugar-free Mid-Autumn mooncakes from Amethyst Pastry & Cakes.",
+  description: "Chinese New Year 2027 pineapple tarts, love letters, butter slices and cookies from Amethyst Pastry & Cakes.",
 };
 
-const ids: Collection[] = ["cny", "mooncake"];
+const ids: Collection[] = ["cny"];
 
 export default function PastriesPage() {
   return (

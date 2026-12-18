@@ -1,8 +1,8 @@
 /**
  * Product catalog.
  *
- * Pastry prices (Chinese New Year goodies, mooncakes) come from the 2026 price
- * lists supplied by Amethyst. CAKE PRICES ARE PLACEHOLDERS — no cake price list
+ * Pastry prices (Chinese New Year goodies, mooncakes) come from the price lists
+ * supplied by Amethyst (CNY: the Festive Collection 2027 brochure). CAKE PRICES ARE PLACEHOLDERS — no cake price list
  * was supplied. Edit `CAKE_PRICING` below (or an individual product's `variants`)
  * before going live. All prices are in SGD cents.
  */
@@ -40,7 +40,20 @@ export interface Product {
   seasonal?: string;
   allowMessage?: boolean;
   featured?: boolean;
+  /** Sub-section within a collection, e.g. the CNY groups in `@/data/cny2027`. */
+  group?: string;
   tags?: string[];
+  // ── set by the back office (see `./catalogue`), never in this file ──
+  /** Chinese name / description typed in the back office; otherwise `@/data/productsZh` is used. */
+  nameZh?: string;
+  descriptionZh?: string;
+  /** Units left. Not set: stock is not counted. 0: sold out. */
+  stock?: number | null;
+  hidden?: boolean;
+  /** Added in the back office (not one of the built-in products below). */
+  custom?: boolean;
+  /** A built-in product the owner has changed. */
+  edited?: boolean;
 }
 
 export const collections: Record<
@@ -92,7 +105,7 @@ export const collections: Record<
   cny: {
     label: "Chinese New Year Goodies",
     category: "pastries",
-    blurb: "Melt-in-the-mouth pineapple balls, crisps and cookies in keepsake tins.",
+    blurb: "Pineapple tarts, love letters, butter slices, cookies, snacks and samosas for the Year of the Goat.",
     backdrop: "crimson",
     cover: "/images/cny/pineapple-ball.jpg",
   },
@@ -168,6 +181,19 @@ function tin(
   };
 }
 
+// Chinese New Year 2027 lines sold by weight (jars, tins and tubs).
+function cny(
+  slug: string,
+  name: string,
+  image: string,
+  price: number,
+  weight: string,
+  description: string,
+  opts: Partial<Product> = {},
+): Product {
+  return { ...tin(slug, name, image, price, description, opts), variants: [{ id: "std", label: weight, price }] };
+}
+
 function mooncake(
   slug: string,
   name: string,
@@ -192,7 +218,7 @@ function mooncake(
   };
 }
 
-export const products: Product[] = [
+const catalogue: Product[] = [
   // ───────────── Signature & Elegant ─────────────
   cake("heha-purple-strawberry", "Amethyst Strawberry Drip", "elegant", "/images/elegant/j39-heha-purple.png",
     "Our house signature: a lilac ombré sponge with white chocolate drip, fresh strawberries and a dusting of sugar sprinkles.",
@@ -407,29 +433,75 @@ export const products: Product[] = [
   cake("xmas-snowman", "Christmas Snowman", "occasion", "/images/occasion/xmas-snowman.png",
     "A jolly snowman log cake for the festive season.", { tier: "themed", seasonal: "Christmas" }),
 
-  // ───────────── Chinese New Year Goodies (real 2026 prices) ─────────────
-  tin("pineapple-ball", "Premium Pineapple Ball 特选黄梨球", "/images/cny/pineapple-ball.jpg", 3200,
-    "Our best-seller. Buttery, melt-in-the-mouth pastry wrapped around slow-cooked pineapple jam, baked golden.", { featured: true, badge: "Best seller" }),
-  tin("pineapple-cheese", "Signature Pineapple Cheese 招牌芝士黄梨", "/images/cny/pineapple-cheese.jpg", 3400,
-    "The signature twist: a savoury cheese crust around our house pineapple jam. Sweet, salty, addictive."),
+  // ───────────── Chinese New Year Goodies (real prices, 2027 brochure) ─────────────
+  tin("pineapple-ball", "Signature Pineapple Ball 招牌黄梨球", "/images/cny/pineapple-ball.jpg", 3200,
+    "Our best-seller. Buttery, melt-in-the-mouth pastry wrapped around slow-cooked pineapple jam, baked golden.", { featured: true, badge: "Best seller", group: "pineapple-tarts" }),
+  tin("pineapple-cheese", "Original Pineapple Cheese Ball 首创芝士黄梨球", "/images/cny/pineapple-cheese.jpg", 3400,
+    "The signature twist: a savoury cheese crust around our house pineapple jam. Sweet, salty, addictive.", { group: "pineapple-tarts" }),
   tin("ginger-pineapple-tart", "Ginger Pineapple Tart 姜香黄梨酥", "/images/cny/ginger-pineapple-tart.jpg", 3400,
-    "Pineapple jam infused with young ginger for a warming, fragrant finish."),
+    "Pineapple jam infused with young ginger for a warming, fragrant finish.", { group: "pineapple-tarts" }),
   tin("crispy-thin-almond-slice", "Crispy Thin Almond Slice 琥珀杏仁薄片", "/images/cny/crispy-thin-almond-slice.jpg", 3000,
-    "Paper-thin amber crisps studded with sliced almonds. Impossible to stop at one."),
+    "Paper-thin amber crisps studded with sliced almonds. Impossible to stop at one.", { group: "butter-slice" }),
   tin("chicken-floss-slice", "Thin Chicken Floss Crisp 鸡肉松薄片", "/images/cny/chicken-floss-slice.jpg", 3000,
-    "Savoury-sweet crisps layered with fragrant chicken floss."),
+    "Savoury-sweet crisps layered with fragrant chicken floss.", { group: "butter-slice" }),
   tin("seaweed-slice", "Thin Seaweed Slices 海苔薄片", "/images/cny/seaweed-slice.jpg", 3000,
-    "Umami seaweed baked into light, crackly crisps."),
-  tin("almond-cookies", "Artisan Almond Cookies 匠心手工杏仁饼", "/images/cny/almond-cookies.jpg", 3000,
-    "Crumbly, nutty almond cookies hand-shaped and baked in small batches."),
+    "Umami seaweed baked into light, crackly crisps.", { group: "butter-slice" }),
+  tin("almond-cookies", "Artisan Almond Cookies 匠心手工杏仁饼", "/images/cny/almond-cookies.jpg", 3200,
+    "Crumbly, nutty almond cookies hand-shaped and baked in small batches.", { group: "traditional-cookies" }),
   tin("pistachio-cookies", "Pistachio Cookies 香酥开心果饼干", "/images/cny/pistachio-cookies.jpg", 3200,
-    "Buttery cookies with roasted pistachio throughout."),
+    "Buttery cookies with roasted pistachio throughout.", { group: "traditional-cookies" }),
   tin("walnut-cookies", "Walnut Cookies 香酥核桃饼干", "/images/cny/walnut-cookies.jpg", 3000,
-    "Classic walnut cookies with a tender crumb and toasted walnut crown."),
+    "Classic walnut cookies with a tender crumb and toasted walnut crown.", { group: "traditional-cookies" }),
   tin("mini-love-letters", "Mini Love Letters 炭烧蛋卷", "/images/cny/mini-love-letters.jpg", 2800,
-    "Charcoal-grilled egg rolls, thin and crisp, in a 4-inch tin."),
+    "Charcoal-grilled egg rolls, thin and crisp, in a 4-inch tin.", { group: "love-letters" }),
   tin("kueh-bangkit-sago", "Kueh Bangkit Sago 粿蔓吉沙谷", "/images/cny/img.jpg", 3200,
-    "Delicate coconut sago cookies that dissolve on the tongue."),
+    "Delicate coconut sago cookies that dissolve on the tongue.", { group: "traditional-cookies" }),
+
+  // New and returning lines from the Festive Collection 2027 brochure
+  cny("pineapple-blossom-tart", "Pineapple Blossom Tart 金蕊黄梨挞", "/images/cny/2027/pineapple-blossom-tart.jpg", 3400, "±420g",
+    "Shaped like a blossom, with golden pastry encasing fragrant pineapple filling.", { group: "pineapple-tarts", badge: "Premium" }),
+  cny("chicken-floss-love-letters", "Premium Chicken Floss Love Letters 鸡丝蛋扁", "/images/cny/2027/chicken-floss-love-letters.jpg", 2800, "±300g",
+    "Crisp folded love letters filled with savoury chicken floss.", { group: "love-letters" }),
+  cny("salted-egg-fish-skin-butter-slice", "Salted Egg Fish Skin Butter Slice 咸蛋鱼皮薄脆", "/images/cny/2027/salted-egg-fish-skin-butter-slice.jpg", 3200, "±160g",
+    "Thin butter crisps topped with salted egg fish skin. New for 2027.", { group: "butter-slice", badge: "New" }),
+  cny("mala-fish-skin-butter-slice", "Mala Fish Skin Butter Slice 麻辣鱼皮薄脆", "/images/cny/2027/mala-fish-skin-butter-slice.jpg", 3200, "±160g",
+    "Thin butter crisps topped with mala fish skin for a numbing, spicy kick. New for 2027.", { group: "butter-slice", badge: "New" }),
+  cny("butter-floral-cookies", "Butter Floral Cookies 牛油小花曲奇", "/images/cny/2027/butter-floral-cookies.jpg", 3000, "±175g",
+    "Flower-shaped butter cookies with a light, crumbly bite.", { group: "traditional-cookies" }),
+  cny("peanut-cookies", "Peanut Cookies 花生酥", "/images/cny/2027/peanut-cookies.jpg", 3000, "±380g",
+    "Crumbly, fragrant peanut cookies, a reunion-table classic.", { group: "traditional-cookies" }),
+  cny("cranberry-cookies", "Cranberry Cookies 蔓越莓酥", "/images/cny/2027/cranberry-cookies.jpg", 3200, "±280g",
+    "Buttery cookies dotted with tart cranberries.", { group: "traditional-cookies" }),
+  cny("arrowhead-chips", "Arrowhead Chips (Chiku) 慈菇脆片", "/images/cny/2027/arrowhead-chips.jpg", 1600, "±240g",
+    "Thin, crunchy arrowhead chips, a Chinese New Year favourite.", { group: "premium-snacks", badge: "Best seller" }),
+  cny("mini-crispy-bahulu", "Mini Crispy Bahulu Cake 迷你香脆蛋糕", "/images/cny/2027/mini-crispy-bahulu.jpg", 1800, "±280g",
+    "Bite-sized bahulu baked until crisp.", { group: "premium-snacks", badge: "Best seller" }),
+  cny("original-lotus-root-chips", "Original Lotus Root Chips 原味莲藕", "/images/cny/2027/original-lotus-root-chips.jpg", 2000, "±180g",
+    "Crispy lotus root slices, lightly seasoned.", { group: "premium-snacks" }),
+  cny("mala-lotus-root-chips", "Mala Lotus Root Chips 麻辣莲藕", "/images/cny/2027/mala-lotus-root-chips.jpg", 2300, "±180g",
+    "Crispy lotus root slices with a mala kick.", { group: "premium-snacks" }),
+  cny("salted-egg-lotus-root-chips", "Salted Egg Lotus Root Chips 咸蛋莲藕", "/images/cny/2027/salted-egg-lotus-root-chips.jpg", 2300, "±180g",
+    "Crispy lotus root slices coated in salted egg.", { group: "premium-snacks" }),
+  cny("crispy-seaweed-crackers", "Crispy Seaweed Crackers 海苔脆片", "/images/cny/2027/crispy-seaweed-crackers.jpg", 2600, "±220g",
+    "Crunchy crackers layered with seaweed.", { group: "premium-snacks" }),
+  cny("spicy-crispy-crabsticks", "Spicy Crispy Crabsticks 辣脆蟹柳", "/images/cny/2027/spicy-crispy-crabsticks.jpg", 2600, "±240g",
+    "Crispy fried crabstick strips with a spicy finish.", { group: "premium-snacks" }),
+  cny("salted-egg-fish-skin-crisps", "Salted Egg Fish Skin Crisps 咸蛋鱼皮", "/images/cny/2027/salted-egg-fish-skin-crisps.jpg", 2600, "±210g",
+    "Crispy fish skin tossed in salted egg.", { group: "premium-snacks" }),
+  cny("premium-prawn-sticks", "Premium Prawn Sticks 金萃虾条", "/images/cny/2027/premium-prawn-sticks.jpg", 2600, "±160g",
+    "Light, crunchy prawn sticks.", { group: "premium-snacks", badge: "Best seller" }),
+  cny("gula-chilli-emping-belinjo", "Gula Chilli Emping Belinjo 椰糖辣脆片", "/images/cny/2027/gula-chilli-emping-belinjo.jpg", 3200, "±500g",
+    "Belinjo crackers glazed with palm sugar and chilli, sweet and spicy.", { group: "premium-snacks" }),
+  cny("spicy-prawn-roll", "Spicy Prawn Roll 辣虾米卷", "/images/cny/2027/spicy-prawn-roll.jpg", 2800, "±280g",
+    "Crisp mini rolls filled with spicy dried prawn.", { group: "rolls-samosas" }),
+  cny("peanut-puff-kokzai", "Traditional Peanut Puff (Kokzai) 传统花生角仔", "/images/cny/2027/peanut-puff-kokzai.jpg", 2800, "±260g",
+    "Crisp pastry puffs with a sweet peanut filling.", { group: "rolls-samosas" }),
+  cny("nyonya-chicken-floss-samosa", "Nyonya Chicken Floss Samosa 娘惹鸡丝角", "/images/cny/2027/nyonya-chicken-floss-samosa.jpg", 2800, "±300g",
+    "Crisp mini samosas filled with Nyonya-style chicken floss.", { group: "rolls-samosas" }),
+  cny("seaweed-samosa", "Seaweed Samosa 海苔酥角", "/images/cny/2027/seaweed-samosa.jpg", 3200, "±300g",
+    "Crisp mini samosas with seaweed. New for 2027.", { group: "rolls-samosas", badge: "New" }),
+  cny("truffle-samosa", "Truffle Samosa 黑松露酥角", "/images/cny/2027/truffle-samosa.jpg", 3200, "±300g",
+    "Crisp mini samosas with black truffle.", { group: "rolls-samosas", badge: "Best seller" }),
 
   // ───────────── Mid-Autumn Mooncakes (real prices) ─────────────
   mooncake("harmony-quartet-gift-box", "Harmony Quartet Mooncake Gift Box", "/images/mooncake/amethyst-cantonese-style-harmony-quartet-mooncake-gift-box-4-flavours.jpg", 6000, "Box of 4 · one of each flavour",
@@ -453,6 +525,11 @@ export const products: Product[] = [
   mooncake("black-sesame-mooncake", "Black Sesame Mooncake", "/images/mooncake/black-sesame-mooncake.jpg", 1800, "Per piece",
     "Toasted black sesame paste, nutty and deep, in a traditional baked skin."),
 ];
+
+// Out-of-season collections stay in the catalogue above but are hidden from the
+// shop, product pages and checkout. Remove an id here to bring it back.
+export const offSeason: Collection[] = ["mooncake"];
+export const products: Product[] = catalogue.filter((p) => !offSeason.includes(p.collection));
 
 export const bySlug = (slug: string) => products.find((p) => p.slug === slug);
 export const byCategory = (category: Category) => products.filter((p) => p.category === category);

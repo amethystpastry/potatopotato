@@ -149,6 +149,40 @@ body {
 }
 .float-y { animation: float-y 5s ease-in-out infinite; }
 
+/* Homepage hero: the active slide's bar fills while it plays */
+@keyframes hero-progress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+.hero-progress { animation: hero-progress 6s linear forwards; }
+
+/* Chinese New Year hero: drifting plum-blossom petals */
+@keyframes cny-petal-fall {
+  0% { transform: translate3d(0, -8%, 0); opacity: 0; }
+  12% { opacity: 0.95; }
+  85% { opacity: 0.9; }
+  100% { transform: translate3d(var(--drift, 30px), 104%, 0); opacity: 0; }
+}
+@keyframes cny-petal-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.cny-petal-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  opacity: 0;
+  animation: cny-petal-fall 10s linear infinite;
+}
+.cny-petal {
+  display: block;
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, #fff 0%, #ffe3ea 55%, #f8b9c8 100%);
+  box-shadow: 0 2px 6px rgba(40, 0, 10, 0.25);
+  animation: cny-petal-spin 5s linear infinite;
+}
+
 @keyframes shimmer {
   0% { background-position: -200% 0; }
   100% { background-position: 200% 0; }
@@ -158,7 +192,8 @@ body {
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-left, .marquee-right, .float-y { animation: none; }
+  .marquee-left, .marquee-right, .float-y, .cny-petal { animation: none; }
+  .cny-petal-track { display: none; }
 }
 
 /* Chinese: CJK glyphs need less letter-spacing than uppercase Latin. */

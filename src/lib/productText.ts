@@ -4,8 +4,8 @@ import { collections } from "./products";
 import type { Lang } from "./i18n";
 
 // Pure helpers (no hooks) so both server and client components can use them.
-export const zhName = (p: Product) => productZh[p.slug]?.name ?? p.name;
-export const zhDescription = (p: Product) => productZh[p.slug]?.description ?? p.description;
+export const zhName = (p: Product) => p.nameZh ?? productZh[p.slug]?.name ?? p.name;
+export const zhDescription = (p: Product) => p.descriptionZh ?? productZh[p.slug]?.description ?? p.description;
 export const zhTerm = (s: string) => termZh[s] ?? s;
 
 export const productName = (p: Product, lang: Lang) => (lang === "zh" ? zhName(p) : p.name);
